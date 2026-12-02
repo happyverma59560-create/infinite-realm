@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>INFINITE REALM — Stage 1</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Start / Pause Overlay -->
+  <div id="overlay">
+    <div class="panel">
+      <h1>INFINITE REALM</h1>
+      <p class="subtitle">STAGE 1 — PROCEDURAL VOXEL ENGINE</p>
+      <div class="controls-info">
+        <div><strong>Desktop:</strong> WASD Move · Space Jump · Left Click Break · Right Click Place · 1–6 Select</div>
+        <div><strong>Mobile:</strong> Left Stick Move · Drag Screen Look · Buttons Jump / Break / Place</div>
+      </div>
+      <button id="play-btn">ENTER WORLD</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair">+</div>
+    <div id="debug-info">
+      <span id="coords">XYZ: 0, 0, 0</span>
+      <span id="time-display">Day 1 · 08:00</span>
+    </div>
+
+    <!-- Hotbar Inventory -->
+    <div id="hotbar">
+      <div class="slot active" data-index="0">
+        <canvas class="slot-icon" width="32" height="32"></canvas>
+        <span class="slot-key">1</span>
+        <span class="slot-count">∞</span>
+      </div>
+      <div class="slot" data-index="1">
+        <canvas class="slot-icon" width="32" height="32"></canvas>
+        <span class="slot-key">2</span>
+        <span class="slot-count">∞</span>
+      </div>
+      <div class="slot" data-index="2">
+        <canvas class="slot-icon" width="32" height="32"></canvas>
+        <span class="slot-key">3</span>
+        <span class="slot-count">∞</span>
+      </div>
+      <div class="slot" data-index="3">
+        <canvas class="slot-icon" width="32" height="32"></canvas>
+        <span class="slot-key">4</span>
+        <span class="slot-count">∞</span>
+      </div>
+      <div class="slot" data-index="4">
+        <canvas class="slot-icon" width="32" height="32"></canvas>
+        <span class="slot-key">5</span>
+        <span class="slot-count">∞</span>
+      </div>
+      <div class="slot" data-index="5">
+        <canvas class="slot-icon" width="32" height="32"></canvas>
+        <span class="slot-key">6</span>
+        <span class="slot-count">∞</span>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls">
+      <div id="joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-stick"></div>
+        </div>
+      </div>
+      <div id="action-buttons">
+        <button id="btn-jump" class="action-btn">JUMP</button>
+        <div class="action-row">
+          <button id="btn-break" class="action-btn danger">BREAK</button>
+          <button id="btn-place" class="action-btn primary">PLACE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
